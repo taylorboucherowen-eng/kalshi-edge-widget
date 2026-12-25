@@ -19,11 +19,6 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.7'
-      - name: Restore the signing key saved by earlier builds
-        uses: actions/cache@v4
-        with:
-          path: keystore
-          key: desk-keystore-v1
       - name: Keep that one key in the repo from now on
         run: |
           if git ls-files --error-unmatch keystore/desk.jks >/dev/null 2>&1; then

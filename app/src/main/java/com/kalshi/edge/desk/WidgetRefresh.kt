@@ -31,6 +31,10 @@ object WidgetRefresh {
         R.id.ret_a, R.id.ret_b, R.id.ret_c, R.id.ret_d, R.id.ret_e,
         R.id.ret_f, R.id.ret_g, R.id.ret_h, R.id.ret_i
     )
+    private val openIds = intArrayOf(
+        R.id.open_a, R.id.open_b, R.id.open_c, R.id.open_d, R.id.open_e,
+        R.id.open_f, R.id.open_g, R.id.open_h, R.id.open_i
+    )
 
     // A widget must never take the launcher down with it: every failure leaves the last frame.
     fun refresh(context: Context) {
@@ -101,6 +105,7 @@ object WidgetRefresh {
             views.setTextViewText(R.id.widget_meta, note ?: "Tap to open the desk")
             rowIds.forEach { views.setTextViewText(it, "") }
             retIds.forEach { views.setTextViewText(it, "") }
+            openIds.forEach { views.setTextViewText(it, "") }
             return views
         }
 
@@ -123,19 +128,22 @@ object WidgetRefresh {
             var balance = "--"
             var retText = ""
             var retValue = 0.0
+            var openText = ""
             if (engines != null) {
                 for (i in 0 until engines.length()) {
                     val row = engines.optJSONObject(i) ?: continue
                     if (row.optString("id") != id) continue
-                    balance = "\$" + whole.format(row.optDouble("balance", 0.0))
+                    balance = "\$" + cents.format(row.optDouble("balance", 0.0))
                     retValue = row.optDouble("ret", 0.0)
                     retText = signed(retValue)
+                    openText = row.optInt("open", 0).toString() + " open"
                     break
                 }
             }
             views.setTextViewText(rowIds[index], balance)
             views.setTextViewText(retIds[index], retText)
             views.setTextColor(retIds[index], tone(retValue))
+            views.setTextViewText(openIds[index], openText)
         }
         return views
     }

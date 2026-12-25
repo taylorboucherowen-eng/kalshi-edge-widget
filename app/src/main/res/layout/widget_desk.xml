@@ -16,6 +16,7 @@
         android:orientation="horizontal">
 
         <TextView
+            android:id="@+id/widget_headline"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
@@ -63,6 +64,16 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/widget_total_ret"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5dp"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:textColor="#6B6660"
+            android:textSize="9sp" />
+
+        <TextView
             android:id="@+id/widget_meta"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -101,7 +112,7 @@
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingEnd="6dp">
+                android:paddingEnd="5dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -124,6 +135,17 @@
                     android:text="--"
                     android:textColor="#1E1E1C"
                     android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/ret_a"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#6B6660"
+                    android:textSize="8sp" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="0dp"
@@ -131,7 +153,7 @@
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingEnd="6dp">
+                android:paddingEnd="5dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -154,6 +176,17 @@
                     android:text="--"
                     android:textColor="#1E1E1C"
                     android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/ret_b"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#6B6660"
+                    android:textSize="8sp" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="0dp"
@@ -161,7 +194,7 @@
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingEnd="6dp">
+                android:paddingEnd="5dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -184,6 +217,17 @@
                     android:text="--"
                     android:textColor="#1E1E1C"
                     android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/ret_c"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#6B6660"
+                    android:textSize="8sp" />
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
@@ -199,7 +243,7 @@
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingEnd="6dp">
+                android:paddingEnd="5dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -222,6 +266,17 @@
                     android:text="--"
                     android:textColor="#1E1E1C"
                     android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/ret_d"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#6B6660"
+                    android:textSize="8sp" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="0dp"
@@ -229,7 +284,7 @@
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingEnd="6dp">
+                android:paddingEnd="5dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -252,6 +307,17 @@
                     android:text="--"
                     android:textColor="#1E1E1C"
                     android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/ret_e"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#6B6660"
+                    android:textSize="8sp" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="0dp"
@@ -259,7 +325,7 @@
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingEnd="6dp">
+                android:paddingEnd="5dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -282,6 +348,17 @@
                     android:text="--"
                     android:textColor="#1E1E1C"
                     android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/ret_f"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#6B6660"
+                    android:textSize="8sp" />
             </LinearLayout>
         </LinearLayout>
         <LinearLayout
@@ -297,7 +374,7 @@
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingEnd="6dp">
+                android:paddingEnd="5dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -320,6 +397,17 @@
                     android:text="--"
                     android:textColor="#1E1E1C"
                     android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/ret_g"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#6B6660"
+                    android:textSize="8sp" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="0dp"
@@ -327,7 +415,7 @@
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingEnd="6dp">
+                android:paddingEnd="5dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -350,6 +438,17 @@
                     android:text="--"
                     android:textColor="#1E1E1C"
                     android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/ret_h"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#6B6660"
+                    android:textSize="8sp" />
             </LinearLayout>
             <LinearLayout
                 android:layout_width="0dp"
@@ -357,7 +456,7 @@
                 android:layout_weight="1"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:paddingEnd="6dp">
+                android:paddingEnd="5dp">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -380,6 +479,17 @@
                     android:text="--"
                     android:textColor="#1E1E1C"
                     android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/ret_i"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="3dp"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text=""
+                    android:textColor="#6B6660"
+                    android:textSize="8sp" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

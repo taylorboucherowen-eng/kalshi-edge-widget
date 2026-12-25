@@ -2,4 +2,6 @@
     <string name="app_name">Kalshi Edge</string>
     <string name="widget_title">KALSHI EDGE</string>
     <string name="widget_placeholder">--</string>
+    <string name="widget_total_label">TOTAL BALANCE</string>
+    <string name="widget_refresh">Refresh the balances</string>
 </resources>

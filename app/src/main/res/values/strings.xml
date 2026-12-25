@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">Kalshi Edge</string>
-    <string name="widget_title">Kalshi Edge</string>
-    <string name="widget_hint">Tap to open the desk</string>
+    <string name="widget_title">KALSHI EDGE</string>
+    <string name="widget_placeholder">--</string>
 </resources>

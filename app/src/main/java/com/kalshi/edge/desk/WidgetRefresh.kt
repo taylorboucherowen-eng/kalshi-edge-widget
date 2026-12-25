@@ -24,20 +24,25 @@ object WidgetRefresh {
         R.id.row_f, R.id.row_g, R.id.row_h, R.id.row_i
     )
 
+    // A widget must never take the launcher down with it: every failure leaves the last frame.
     fun refresh(context: Context) {
-        val manager = AppWidgetManager.getInstance(context)
-        val ids = manager.getAppWidgetIds(ComponentName(context, DeskWidgetProvider::class.java))
-        if (ids.isEmpty()) return
-        val key = Prefs.key(context)
-        if (key.isBlank()) {
-            ids.forEach { manager.updateAppWidget(it, build(context, null, "Open the app and paste your key")) }
-            return
-        }
-        ids.forEach { manager.updateAppWidget(it, build(context, null, "Refreshing...")) }
-        pool.execute {
-            val snapshot = runCatching { fetch(key) }.getOrNull()
-            val note = if (snapshot == null) "Could not reach the desk" else null
-            ids.forEach { manager.updateAppWidget(it, build(context, snapshot, note)) }
+        try {
+            val manager = AppWidgetManager.getInstance(context)
+            val ids = manager.getAppWidgetIds(ComponentName(context, DeskWidgetProvider::class.java))
+            if (ids.isEmpty()) return
+            val key = Prefs.key(context)
+            if (key.isBlank()) {
+                ids.forEach { manager.updateAppWidget(it, build(context, null, "Open the app and paste your key")) }
+                return
+            }
+            ids.forEach { manager.updateAppWidget(it, build(context, null, "Refreshing...")) }
+            pool.execute {
+                val snapshot = runCatching { fetch(key) }.getOrNull()
+                val note = if (snapshot == null) "Could not reach the desk" else null
+                runCatching { ids.forEach { manager.updateAppWidget(it, build(context, snapshot, note)) } }
+            }
+        } catch (t: Throwable) {
+            // nothing to do: the widget keeps whatever it last showed
         }
     }
 
@@ -74,17 +79,16 @@ object WidgetRefresh {
 
         if (json == null) {
             views.setTextViewText(R.id.widget_total, "--")
-            views.setTextViewText(R.id.widget_tied, note ?: "")
-            views.setTextViewText(R.id.widget_meta, "Tap to open the desk")
+            views.setTextViewText(R.id.widget_meta, note ?: "Tap to open the desk")
             rowIds.forEach { views.setTextViewText(it, "") }
             return views
         }
 
         views.setTextViewText(R.id.widget_total, "\$" + cents.format(json.optDouble("total", 0.0)))
-        views.setTextViewText(R.id.widget_tied, "in positions \$" + whole.format(json.optDouble("tied", 0.0)))
         views.setTextViewText(
             R.id.widget_meta,
-            json.optInt("open", 0).toString() + " open - " + json.optString("as_of_label")
+            "in positions \$" + whole.format(json.optDouble("tied", 0.0)) +
+                " - " + json.optInt("open", 0).toString() + " open - " + json.optString("as_of_label")
         )
 
         val engines: JSONArray? = json.optJSONArray("engines")

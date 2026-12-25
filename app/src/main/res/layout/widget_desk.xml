@@ -4,23 +4,107 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_background"
-    android:gravity="center"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="10dp">
 
     <TextView
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:includeFontPadding="false"
         android:text="@string/widget_title"
         android:textColor="#1F4D3B"
-        android:textSize="14sp"
+        android:textSize="9sp"
         android:textStyle="bold" />
 
     <TextView
-        android:layout_width="wrap_content"
+        android:id="@+id/widget_total"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="@string/widget_hint"
+        android:includeFontPadding="false"
+        android:text="@string/widget_placeholder"
+        android:textColor="#1E1E1C"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_note"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingBottom="4dp"
         android:textColor="#6B6660"
-        android:textSize="11sp" />
+        android:textSize="9sp" />
+
+    <TextView
+        android:id="@+id/row_a"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingTop="1dp"
+        android:textColor="#1E1E1C"
+        android:textSize="10sp" />
+    <TextView
+        android:id="@+id/row_b"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingTop="1dp"
+        android:textColor="#1E1E1C"
+        android:textSize="10sp" />
+    <TextView
+        android:id="@+id/row_c"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingTop="1dp"
+        android:textColor="#3F3C38"
+        android:textSize="10sp" />
+    <TextView
+        android:id="@+id/row_d"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingTop="1dp"
+        android:textColor="#3F3C38"
+        android:textSize="10sp" />
+    <TextView
+        android:id="@+id/row_e"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingTop="1dp"
+        android:textColor="#3F3C38"
+        android:textSize="10sp" />
+    <TextView
+        android:id="@+id/row_f"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingTop="1dp"
+        android:textColor="#3F3C38"
+        android:textSize="10sp" />
+    <TextView
+        android:id="@+id/row_g"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingTop="1dp"
+        android:textColor="#3F3C38"
+        android:textSize="10sp" />
+    <TextView
+        android:id="@+id/row_h"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingTop="1dp"
+        android:textColor="#3F3C38"
+        android:textSize="10sp" />
+    <TextView
+        android:id="@+id/row_i"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:includeFontPadding="false"
+        android:paddingTop="1dp"
+        android:textColor="#3F3C38"
+        android:textSize="10sp" />
 </LinearLayout>

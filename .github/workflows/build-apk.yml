@@ -19,20 +19,33 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.7'
-      - name: Restore the one signing key
+      - name: Restore the signing key saved by earlier builds
         uses: actions/cache@v4
         with:
           path: keystore
           key: desk-keystore-v1
-      - name: Create the signing key on the very first build
+      - name: Keep that one key in the repo from now on
         run: |
+          if git ls-files --error-unmatch keystore/desk.jks >/dev/null 2>&1; then
+            echo "The signing key is committed; every build reuses it."
+            exit 0
+          fi
           if [ ! -f keystore/desk.jks ]; then
+            echo "No saved key yet, creating it once."
             mkdir -p keystore
             keytool -genkeypair -keystore keystore/desk.jks -storetype PKCS12 \
               -alias desk -storepass "$DESK_KEYSTORE_PASS" -keypass "$DESK_KEYSTORE_PASS" \
               -dname "CN=Kalshi Edge, O=Kalshi Edge, C=US" \
               -keyalg RSA -keysize 2048 -validity 10950
           fi
+          git config user.name "kalshi-edge-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add keystore/desk.jks
+          git commit -m "Save the one signing key [skip ci]"
+          git push
+      - name: Show the key fingerprint
+        run: |
+          keytool -list -v -keystore keystore/desk.jks -storepass "$DESK_KEYSTORE_PASS" -alias desk | grep -E "SHA256:|Valid from" || true
       - name: Build APK
         run: gradle assembleDebug --no-daemon
       - name: Publish the APK

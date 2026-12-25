@@ -15,6 +15,10 @@ import java.util.concurrent.Executors
 
 object WidgetRefresh {
     private const val ENDPOINT = "https://kalshi-edge-desk.base44.app/api/public-routes/widgetSummary"
+    private const val UP = 0xFF2E6B52.toInt()
+    private const val DOWN = 0xFFC85A32.toInt()
+    private const val FLAT = 0xFF6B6660.toInt()
+
     private val pool = Executors.newSingleThreadExecutor()
     private val whole = DecimalFormat("#,##0")
     private val cents = DecimalFormat("#,##0.00")
@@ -22,6 +26,10 @@ object WidgetRefresh {
     private val rowIds = intArrayOf(
         R.id.row_a, R.id.row_b, R.id.row_c, R.id.row_d, R.id.row_e,
         R.id.row_f, R.id.row_g, R.id.row_h, R.id.row_i
+    )
+    private val retIds = intArrayOf(
+        R.id.ret_a, R.id.ret_b, R.id.ret_c, R.id.ret_d, R.id.ret_e,
+        R.id.ret_f, R.id.ret_g, R.id.ret_h, R.id.ret_i
     )
 
     // A widget must never take the launcher down with it: every failure leaves the last frame.
@@ -61,6 +69,15 @@ object WidgetRefresh {
         }
     }
 
+    private fun signed(value: Double): String =
+        (if (value > 0) "+" else "") + cents.format(value) + "%"
+
+    private fun tone(value: Double): Int = when {
+        value > 0 -> UP
+        value < 0 -> DOWN
+        else -> FLAT
+    }
+
     private fun build(context: Context, json: JSONObject?, note: String?): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_desk)
 
@@ -78,31 +95,47 @@ object WidgetRefresh {
         views.setOnClickPendingIntent(R.id.widget_refresh, refresh)
 
         if (json == null) {
+            views.setTextViewText(R.id.widget_headline, context.getString(R.string.widget_title))
             views.setTextViewText(R.id.widget_total, "--")
+            views.setTextViewText(R.id.widget_total_ret, "")
             views.setTextViewText(R.id.widget_meta, note ?: "Tap to open the desk")
             rowIds.forEach { views.setTextViewText(it, "") }
+            retIds.forEach { views.setTextViewText(it, "") }
             return views
         }
 
-        views.setTextViewText(R.id.widget_total, "\$" + cents.format(json.optDouble("total", 0.0)))
+        val total = json.optDouble("total", 0.0)
+        val tied = json.optDouble("tied", 0.0)
+        val totalRet = json.optDouble("ret", 0.0)
+        val openCount = json.optInt("open", 0)
+
+        views.setTextViewText(R.id.widget_headline, "KALSHI EDGE - " + whole.format(tied) + " IN POSITIONS")
+        views.setTextViewText(R.id.widget_total, "\$" + cents.format(total))
+        views.setTextViewText(R.id.widget_total_ret, signed(totalRet) + " all time")
+        views.setTextColor(R.id.widget_total_ret, tone(totalRet))
         views.setTextViewText(
             R.id.widget_meta,
-            "in positions \$" + whole.format(json.optDouble("tied", 0.0)) +
-                " - " + json.optInt("open", 0).toString() + " open - " + json.optString("as_of_label")
+            openCount.toString() + " open - " + json.optString("as_of_label")
         )
 
         val engines: JSONArray? = json.optJSONArray("engines")
         engineIds.forEachIndexed { index, id ->
-            var line = "--"
+            var balance = "--"
+            var retText = ""
+            var retValue = 0.0
             if (engines != null) {
                 for (i in 0 until engines.length()) {
                     val row = engines.optJSONObject(i) ?: continue
                     if (row.optString("id") != id) continue
-                    line = "\$" + whole.format(row.optDouble("balance", 0.0))
+                    balance = "\$" + whole.format(row.optDouble("balance", 0.0))
+                    retValue = row.optDouble("ret", 0.0)
+                    retText = signed(retValue)
                     break
                 }
             }
-            views.setTextViewText(rowIds[index], line)
+            views.setTextViewText(rowIds[index], balance)
+            views.setTextViewText(retIds[index], retText)
+            views.setTextColor(retIds[index], tone(retValue))
         }
         return views
     }

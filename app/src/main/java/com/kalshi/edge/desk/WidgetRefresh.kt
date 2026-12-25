@@ -23,17 +23,13 @@ object WidgetRefresh {
     private val whole = DecimalFormat("#,##0")
     private val cents = DecimalFormat("#,##0.00")
     private val engineIds = listOf("A", "B", "C", "D", "E", "F", "G", "H", "I")
-    private val rowIds = intArrayOf(
-        R.id.row_a, R.id.row_b, R.id.row_c, R.id.row_d, R.id.row_e,
-        R.id.row_f, R.id.row_g, R.id.row_h, R.id.row_i
+    private val line1Ids = intArrayOf(
+        R.id.line1_a, R.id.line1_b, R.id.line1_c, R.id.line1_d, R.id.line1_e,
+        R.id.line1_f, R.id.line1_g, R.id.line1_h, R.id.line1_i
     )
-    private val retIds = intArrayOf(
-        R.id.ret_a, R.id.ret_b, R.id.ret_c, R.id.ret_d, R.id.ret_e,
-        R.id.ret_f, R.id.ret_g, R.id.ret_h, R.id.ret_i
-    )
-    private val openIds = intArrayOf(
-        R.id.open_a, R.id.open_b, R.id.open_c, R.id.open_d, R.id.open_e,
-        R.id.open_f, R.id.open_g, R.id.open_h, R.id.open_i
+    private val line2Ids = intArrayOf(
+        R.id.line2_a, R.id.line2_b, R.id.line2_c, R.id.line2_d, R.id.line2_e,
+        R.id.line2_f, R.id.line2_g, R.id.line2_h, R.id.line2_i
     )
 
     // A widget must never take the launcher down with it: every failure leaves the last frame.
@@ -103,9 +99,11 @@ object WidgetRefresh {
             views.setTextViewText(R.id.widget_total, "--")
             views.setTextViewText(R.id.widget_total_ret, "")
             views.setTextViewText(R.id.widget_meta, note ?: "Tap to open the desk")
-            rowIds.forEach { views.setTextViewText(it, "") }
-            retIds.forEach { views.setTextViewText(it, "") }
-            openIds.forEach { views.setTextViewText(it, "") }
+            engineIds.forEachIndexed { index, id ->
+                views.setTextViewText(line1Ids[index], id + "  --")
+                views.setTextViewText(line2Ids[index], "")
+                views.setTextColor(line2Ids[index], FLAT)
+            }
             return views
         }
 
@@ -114,7 +112,7 @@ object WidgetRefresh {
         val totalRet = json.optDouble("ret", 0.0)
         val openCount = json.optInt("open", 0)
 
-        views.setTextViewText(R.id.widget_headline, "KALSHI EDGE - " + whole.format(tied) + " IN POSITIONS")
+        views.setTextViewText(R.id.widget_headline, "KALSHI EDGE - " + whole.format(tied) + " IN PLAY")
         views.setTextViewText(R.id.widget_total, "\$" + cents.format(total))
         views.setTextViewText(R.id.widget_total_ret, signed(totalRet) + " all time")
         views.setTextColor(R.id.widget_total_ret, tone(totalRet))
@@ -126,9 +124,9 @@ object WidgetRefresh {
         val engines: JSONArray? = json.optJSONArray("engines")
         engineIds.forEachIndexed { index, id ->
             var balance = "--"
-            var retText = ""
             var retValue = 0.0
-            var openText = ""
+            var retText = "0.00%"
+            var openText = "0 open"
             if (engines != null) {
                 for (i in 0 until engines.length()) {
                     val row = engines.optJSONObject(i) ?: continue
@@ -140,10 +138,9 @@ object WidgetRefresh {
                     break
                 }
             }
-            views.setTextViewText(rowIds[index], balance)
-            views.setTextViewText(retIds[index], retText)
-            views.setTextColor(retIds[index], tone(retValue))
-            views.setTextViewText(openIds[index], openText)
+            views.setTextViewText(line1Ids[index], id + "  " + balance)
+            views.setTextViewText(line2Ids[index], retText + " - " + openText)
+            views.setTextColor(line2Ids[index], tone(retValue))
         }
         return views
     }

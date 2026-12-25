@@ -5,6 +5,8 @@ on:
     branches: [main]
 permissions:
   contents: write
+env:
+  DESK_KEYSTORE_PASS: desk-${{ github.repository }}
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,11 +19,25 @@ jobs:
       - uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.7'
-      - name: Build debug APK
+      - name: Restore the one signing key
+        uses: actions/cache@v4
+        with:
+          path: keystore
+          key: desk-keystore-v1
+      - name: Create the signing key on the very first build
+        run: |
+          if [ ! -f keystore/desk.jks ]; then
+            mkdir -p keystore
+            keytool -genkeypair -keystore keystore/desk.jks -storetype PKCS12 \
+              -alias desk -storepass "$DESK_KEYSTORE_PASS" -keypass "$DESK_KEYSTORE_PASS" \
+              -dname "CN=Kalshi Edge, O=Kalshi Edge, C=US" \
+              -keyalg RSA -keysize 2048 -validity 10950
+          fi
+      - name: Build APK
         run: gradle assembleDebug --no-daemon
       - name: Publish the APK
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest app/build/outputs/apk/debug/app-debug.apk --title 'Kalshi Edge APK' --notes 'Download and install on Android.'
+          gh release create latest app/build/outputs/apk/debug/app-debug.apk --title 'Kalshi Edge APK' --notes 'Download and install on Android. Same signing key every build, so new versions install straight over the old one.'

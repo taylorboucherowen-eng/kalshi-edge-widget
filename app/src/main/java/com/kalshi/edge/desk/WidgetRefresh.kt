@@ -10,11 +10,14 @@ import org.json.JSONArray
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
+import java.text.DecimalFormat
 import java.util.concurrent.Executors
 
 object WidgetRefresh {
     private const val ENDPOINT = "https://kalshi-edge-desk.base44.app/api/public-routes/widgetSummary"
     private val pool = Executors.newSingleThreadExecutor()
+    private val whole = DecimalFormat("#,##0")
+    private val cents = DecimalFormat("#,##0.00")
     private val engineIds = listOf("A", "B", "C", "D", "E", "F", "G", "H", "I")
     private val rowIds = intArrayOf(
         R.id.row_a, R.id.row_b, R.id.row_c, R.id.row_d, R.id.row_e,
@@ -27,9 +30,10 @@ object WidgetRefresh {
         if (ids.isEmpty()) return
         val key = Prefs.key(context)
         if (key.isBlank()) {
-            ids.forEach { manager.updateAppWidget(it, build(context, null, "Open the app to set your key")) }
+            ids.forEach { manager.updateAppWidget(it, build(context, null, "Open the app and paste your key")) }
             return
         }
+        ids.forEach { manager.updateAppWidget(it, build(context, null, "Refreshing...")) }
         pool.execute {
             val snapshot = runCatching { fetch(key) }.getOrNull()
             val note = if (snapshot == null) "Could not reach the desk" else null
@@ -52,37 +56,45 @@ object WidgetRefresh {
         }
     }
 
-    private fun money(value: Double): String = String.format("$%,.2f", value)
-
     private fun build(context: Context, json: JSONObject?, note: String?): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_desk)
+
         val open = PendingIntent.getActivity(
             context, 0, Intent(context, MainActivity::class.java),
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         views.setOnClickPendingIntent(R.id.widget_root, open)
 
+        val refresh = PendingIntent.getBroadcast(
+            context, 1,
+            Intent(context, RefreshReceiver::class.java).setAction(RefreshReceiver.ACTION_REFRESH),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        views.setOnClickPendingIntent(R.id.widget_refresh, refresh)
+
         if (json == null) {
             views.setTextViewText(R.id.widget_total, "--")
-            views.setTextViewText(R.id.widget_note, note ?: "Tap to open the desk")
+            views.setTextViewText(R.id.widget_tied, note ?: "")
+            views.setTextViewText(R.id.widget_meta, "Tap to open the desk")
             rowIds.forEach { views.setTextViewText(it, "") }
             return views
         }
 
-        views.setTextViewText(R.id.widget_total, money(json.optDouble("total", 0.0)))
-        views.setTextViewText(R.id.widget_note, json.optInt("open", 0).toString() + " open - " + json.optString("as_of_label"))
+        views.setTextViewText(R.id.widget_total, "\$" + cents.format(json.optDouble("total", 0.0)))
+        views.setTextViewText(R.id.widget_tied, "in positions \$" + whole.format(json.optDouble("tied", 0.0)))
+        views.setTextViewText(
+            R.id.widget_meta,
+            json.optInt("open", 0).toString() + " open - " + json.optString("as_of_label")
+        )
 
         val engines: JSONArray? = json.optJSONArray("engines")
         engineIds.forEachIndexed { index, id ->
-            var line = ""
+            var line = "--"
             if (engines != null) {
                 for (i in 0 until engines.length()) {
                     val row = engines.optJSONObject(i) ?: continue
                     if (row.optString("id") != id) continue
-                    val balance = row.optDouble("balance", 0.0)
-                    val tied = row.optDouble("tied", 0.0)
-                    line = if (tied >= 0.01) id + "  " + money(balance) + "  in " + money(tied)
-                    else id + "  " + money(balance)
+                    line = "\$" + whole.format(row.optDouble("balance", 0.0))
                     break
                 }
             }

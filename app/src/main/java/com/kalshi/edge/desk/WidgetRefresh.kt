@@ -112,7 +112,7 @@ object WidgetRefresh {
         val totalRet = json.optDouble("ret", 0.0)
         val openCount = json.optInt("open", 0)
 
-        views.setTextViewText(R.id.widget_headline, "KALSHI EDGE - " + whole.format(tied) + " IN PLAY")
+        views.setTextViewText(R.id.widget_headline, "KALSHI EDGE v1.7 - " + whole.format(tied) + " IN PLAY")
         views.setTextViewText(R.id.widget_total, "\$" + cents.format(total))
         views.setTextViewText(R.id.widget_total_ret, signed(totalRet) + " all time")
         views.setTextColor(R.id.widget_total_ret, tone(totalRet))
@@ -139,7 +139,7 @@ object WidgetRefresh {
                 }
             }
             views.setTextViewText(line1Ids[index], id + "  " + balance)
-            views.setTextViewText(line2Ids[index], retText + " - " + openText)
+            views.setTextViewText(line2Ids[index], openText + " · " + retText)
             views.setTextColor(line2Ids[index], tone(retValue))
         }
         return views

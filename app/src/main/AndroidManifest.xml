@@ -30,5 +30,9 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/widget_desk_info" />
         </receiver>
+
+        <receiver
+            android:name=".RefreshReceiver"
+            android:exported="false" />
     </application>
 </manifest>
